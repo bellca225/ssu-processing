@@ -1,4 +1,6 @@
 import { BaseScene } from "./BaseScene";
+import { bgmManager } from "./BGMManager";
+import { soundManager } from "./SoundManager";
 import { Util } from "./Util";
 
 export class SceneManager {
@@ -36,7 +38,9 @@ export class SceneManager {
   loadScene(scene: BaseScene, doFade?: boolean): void {
     doFade;
     this.currentScene = scene;
+    soundManager.stopSceneSounds();
     this.currentScene.setup();
+    bgmManager.onSceneLoaded(this.currentScene);
     console.log("debug loadScene", { scene });
   }
 }
