@@ -14,7 +14,7 @@
 [Node.js](https://nodejs.org) 20 이상이 필요합니다. 터미널에 한 줄씩 입력하세요.
 
 ```bash
-git clone -b feat/web-sound https://github.com/bellca225/ssu-processing.git
+git clone https://github.com/bellca225/ssu-processing.git
 cd ssu-processing
 npm install -g pnpm@10
 pnpm install
@@ -61,7 +61,7 @@ pnpm exec vite --port=4000
 | 구분 | 내용 |
 | --- | --- |
 | 2024년 팀 작업 | 「해님 달님」 기획, 그림, 음원, Processing 원작, p5.js + TypeScript 웹 버전 |
-| 2026년 12월부터 개인 개선 | 웹 버전에 효과음, 나레이션, 배경음악, 소리 버튼 연결. 이전/다음 장면 버튼 추가. 배포용 빌드의 대사 누락, 109 떡 먹이기, 208 그림 누락, 217 제작진 버튼 문제 수정. 장면마다 달랐던 인물·소품 크기 통일, 보이지 않던 움직이는 그림과 뿌연 화면 수정, 장면을 오래 넘기면 멈추던 메모리 문제 수정 |
+| 2026년 12월부터 개인 개선 | 웹 버전에 효과음, 나레이션, 배경음악, 소리 버튼 연결. 이전/다음 장면 버튼 추가. 배포용 빌드의 대사 누락, 109 떡 먹이기, 208 그림 누락, 217 제작진 버튼 문제 수정. 장면마다 달랐던 인물·소품 크기 통일, 보이지 않던 움직이는 그림과 뿌연 화면 수정, 장면을 오래 넘기면 멈추던 메모리 문제와 장면 전환 때 깜빡이던 문제 수정 |
 | AI 사용 | 개인 개선의 코드 분석, 설계, 코드 작성, 자동 플레이 검증, README 작성에 Claude(Anthropic)를 사용. 요구사항과 설계 승인은 저장소 주인이 담당 |
 
 ## Processing JAVA
