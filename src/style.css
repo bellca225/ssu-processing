@@ -23,29 +23,79 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   height: 60px;
+  color: #5a4526;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.scene-navigation {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 22px;
+  background: #f6eedd;
+}
+
+.scene-label {
+  min-width: 84px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .toolbar button {
-  padding: 8px 14px;
-  border: 1px solid #7c633e;
-  border-radius: 8px;
-  background: #fff;
-  color: #5a4526;
-  font-size: 16px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.toolbar .scene-button {
+  padding: 0 14px;
+}
+
+.toolbar .sound-toggle {
+  width: 44px;
+  background: #f6eedd;
+}
+
+@media (hover: hover) {
+  .toolbar button:hover:not(:disabled) {
+    background: #5f7046;
+    color: #fff;
+  }
+}
+
+.toolbar button:active:not(:disabled) {
+  background: #4d5c38;
+  color: #fff;
+}
+
+.toolbar button:focus-visible {
+  outline: 2px solid #5f7046;
+  outline-offset: 2px;
 }
 
 .toolbar button:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: default;
 }
 
-@media (max-width: 480px) {
+@media (prefers-reduced-motion: reduce) {
   .toolbar button {
-    padding: 8px;
-    font-size: 14px;
+    transition: none;
   }
 }
