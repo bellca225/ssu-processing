@@ -60,16 +60,12 @@ export class DialogUi {
 
     private drawDialogBox(): void {
         const msg = this.current.text;
-        if (!msg) {
+        if (!msg || this.uiImage == null) {
             return;
         }
 
         p.push();
         p.tint(255, 190);
-
-        if (this.uiImage == null) {
-            return;
-        }
 
         p.image(this.uiImage, this.x, this.y, this.imageWidth, this.imageHeight);
         p.pop();

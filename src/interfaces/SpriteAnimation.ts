@@ -5,11 +5,11 @@ import { PVector } from './PVector';
 export class SpriteAnimation extends Drawable {
     private imagePaths: string[];
     private images: p5.Image[];
-    private frameSeconds!: number;
-    private timeElapsed!: number;
-    private currentFrame!: number;
+    private cycleSeconds: number = 1;
+    private timeElapsed: number = 0;
+    private currentFrame: number = 0;
     private nTimes!: number;
-    private nTimesPlayed!: number;
+    private nTimesPlayed: number = 0;
     public manualMode!: boolean;
 
     constructor(imagePaths: string[]) {
@@ -40,7 +40,7 @@ export class SpriteAnimation extends Drawable {
     }
 
     public playNTimes(cycleSeconds: number, n: number) {
-        this.frameSeconds = cycleSeconds / this.images.length;
+        this.cycleSeconds = cycleSeconds;
         this.nTimes = n;
         this.timeElapsed = 0;
         this.currentFrame = 0;
@@ -48,7 +48,7 @@ export class SpriteAnimation extends Drawable {
     }
 
     public playInfinite(cycleSeconds: number) {
-        this.frameSeconds = cycleSeconds / this.images.length;
+        this.cycleSeconds = cycleSeconds;
         this.nTimes = -1;
         this.timeElapsed = 0;
         this.currentFrame = 0;
@@ -57,7 +57,11 @@ export class SpriteAnimation extends Drawable {
 
     public draw() {
         //console.log("sprite animation draw");
+        // 이미지를 불러오는 중에는 그리지 않는다.
+        if (this.images.length === 0) return;
+
         p.push();
+        p.imageMode(p.CENTER);
         p.translate(this.x, this.y);
         p.rotate(p.radians(this.zAngle));
 
@@ -71,18 +75,17 @@ export class SpriteAnimation extends Drawable {
         if (image === null || image === undefined) {
             console.log("image is null");
         } else {
-            this.setup(this.x, this.y, image.width, image.height, this.zIndex);
+            // setup()은 크기를 1로 되돌리므로, 정해 둔 크기를 지키도록 원본 크기만 바꾼다.
+            this.initialW = image.width;
+            this.initialH = image.height;
             this.setScale(this.scale.x, this.scale.y); // for update w, h
 
             if (this.scale.x < 0) {
-                p.push();
-                p.translate(this.x * p.abs(this.scale.x), this.y * p.abs(this.scale.y));
-                p.scale(this.scale.x, this.scale.y);
+                p.scale(-1, 1);
                 p.image(image, 0, 0, this.w, this.h);
-                p.pop();
             } else {
                 //console.log(image + " , " + this.x, " , " + this.y + ", " + this.w, " , " + this.h);
-                p.image(image, this.x, this.y, this.w, this.h);
+                p.image(image, 0, 0, this.w, this.h);
             }
         }
 
@@ -96,7 +99,8 @@ export class SpriteAnimation extends Drawable {
 
             this.timeElapsed += deltaTime;
             //console.log('deltatime: ' + deltaTime)
-            if (this.timeElapsed > this.frameSeconds) {
+            // 이미지가 늦게 도착해도 맞도록 그릴 때 한 장의 시간을 계산한다.
+            if (this.timeElapsed > this.cycleSeconds / this.images.length) {
                 this.timeElapsed = 0;
                 this.nextFrame();
             }

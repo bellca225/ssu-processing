@@ -10,7 +10,7 @@ export class DrawManager {
     }
 
     public removeDrawable(drawable: Drawable) {
-        this.drawables = this.drawables.filter((v) => v === drawable);
+        this.drawables = this.drawables.filter((v) => v !== drawable);
     }
 
     public drawing() {

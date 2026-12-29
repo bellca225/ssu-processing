@@ -70,12 +70,16 @@ export class Scene_303 extends BaseScene {
         this.skipButton = this.createButton(locale === "en" ? "skip?" : "건너뛰기?", p.width / 2 - 150, p.height / 2 + 50);
 
         this.space = objectFactory.create("res/images/ui/space.png");
+        this.space.setPosition(p.width - 200, p.height - 80);
+        this.space.setScale(this.spaceScale, this.spaceScale);
+        this.drawManager.addDrawable(this.space);
 
         this.spaceUpAnimation = new ScaleAnimation(this.space, this.spaceScale + this.spaceScale * 0.05, this.spaceScale + this.spaceScale * 0.05, this.spaceScaleDuration);
         this.spaceDownAnimation = new ScaleAnimation(this.space, this.spaceScale - this.spaceScale * 0.05, this.spaceScale - this.spaceScale * 0.05, this.spaceScaleDuration);
     }
 
     draw() {
+        p.push();
         p.background(255);
 
         this.drawManager.drawing();
@@ -87,6 +91,7 @@ export class Scene_303 extends BaseScene {
         this.drawGameOver();
 
         this.updateScale();
+        p.pop();
     }
 
     private createCharacter(type: CharacterType, xPosition: number): SpriteAnimation {
@@ -168,15 +173,9 @@ export class Scene_303 extends BaseScene {
             if (this.isGameStart) {
                 this.gameTimeLeft = this.setCountdown(this.GAME_COUNTDOWN_TIME);
             }
-            p.textAlign(p.RIGHT);
-            fontManager.drawText(
-                this.gameTimeLeft.toString(),
-                p.width / 2 - 130,
-                30,
-                p.width / 2 + 100,
-                200,
-                50
-            );
+            // 어두운 배경에서도 보이도록 밝은 색으로 화면 안쪽에 쓴다.
+            p.textAlign(p.RIGHT, p.TOP);
+            fontManager.drawText3(this.gameTimeLeft.toString(), p.width - 40, 45, 50, "#fff8ea");
         }
     }
 
@@ -186,7 +185,8 @@ export class Scene_303 extends BaseScene {
 
     private setCountdown(countdownTime: number): number {
         let timeElapsed = p.millis() - this.startTime;
-        let timeLeft = (countdownTime - timeElapsed) / 1000;
+        // 원작처럼 초를 정수로 보여준다.
+        let timeLeft = Math.trunc((countdownTime - timeElapsed) / 1000);
 
         return timeLeft + 1;
     }
