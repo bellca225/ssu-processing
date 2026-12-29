@@ -3,6 +3,7 @@ import { ShapeObject } from "../interfaces/ShapeObject";
 import { ScaleAnimation } from "../interfaces/ScaleAnimation";
 import { TimeTracker } from "../interfaces/TimeTracker";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_302 extends BaseScene {
     Y_AXIS = 1;
@@ -52,7 +53,7 @@ export class Scene_302 extends BaseScene {
         this.treeScaleUpAnimation = new ScaleAnimation(this.tree, upScale, upScale, this.treeScaleDuration);
         this.treeScaleDownAnimation = new ScaleAnimation(this.tree, this.treeDefaultScale, this.treeDefaultScale, this.treeScaleDuration);
 
-        //this.soundManager.playOnce("res/sound/effect/301.302.304_뛰는발걸음소리.mp3");
+        soundManager.playOnce("res/sound/effect/301.302.304_뛰는발걸음소리.mp3");
     }
 
     draw() {

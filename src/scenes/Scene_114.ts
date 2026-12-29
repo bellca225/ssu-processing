@@ -3,6 +3,7 @@ import { EaseType } from "../interfaces/EaseType";
 import { MoveAnimation } from "../interfaces/MoveAnimation";
 import { CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
 import { ScaleAnimation } from "../interfaces/ScaleAnimation";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_114 extends BaseScene {
     public getPreviousScene(): number { return 113; }
@@ -29,7 +30,7 @@ export class Scene_114 extends BaseScene {
 
         loadBackground("15-2", this.drawManager);
 
-        //this.soundManager.playOnce("res/sound/effect/114_발자국소리.mp3");
+        soundManager.playOnce("res/sound/effect/114_발자국소리.mp3");
     }
 
     public draw(): void {

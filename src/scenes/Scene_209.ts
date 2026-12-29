@@ -1,5 +1,6 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_209 extends BaseScene {
     public getPreviousScene(): number { return 208; }
@@ -32,7 +33,7 @@ export class Scene_209 extends BaseScene {
         stones.setScale(0.16, 0.16);
         this.drawManager.addDrawable(stones);
 
-        //soundManager.playOnce("res/sound/effect/209_아이디어효과음.mp3");
+        soundManager.playOnce("res/sound/effect/209_아이디어효과음.mp3");
     }
 
     public draw(): void {

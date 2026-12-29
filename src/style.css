@@ -6,3 +6,16 @@
   color: #2c3e50;
   margin-top: 60px;
 }
+
+.sound-toggle {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  padding: 8px 14px;
+  border: 1px solid #7c633e;
+  border-radius: 8px;
+  background: #fff;
+  color: #5a4526;
+  font-size: 16px;
+  cursor: pointer;
+}

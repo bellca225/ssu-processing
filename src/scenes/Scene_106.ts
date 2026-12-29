@@ -1,5 +1,6 @@
 import { BaseScene } from '../interfaces/BaseScene';
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from '../interfaces/Objects';
+import { soundManager } from "../interfaces/SoundManager";
 
 // 어머니가 밤길에 떡을 지고 돌아가는 장면
 export class Scene_106 extends BaseScene {
@@ -22,7 +23,7 @@ export class Scene_106 extends BaseScene {
         mom.setScale(0.5, 0.5);
         this.drawManager.addDrawable(mom);
 
-        //this.soundManager.playOnce("res/sound/effect/106_부엉이아니고올빼미소리.mp3");
+        soundManager.playOnce("res/sound/effect/106_부엉이아니고올빼미소리.mp3");
     }
 
     draw() {

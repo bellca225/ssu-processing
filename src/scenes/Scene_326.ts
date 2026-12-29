@@ -1,6 +1,7 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { loadBackground, objectFactory } from "../interfaces/Objects";
 import { ShapeObject } from "../interfaces/ShapeObject";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_326 extends BaseScene {
     private effect!: ShapeObject;
@@ -19,7 +20,7 @@ export class Scene_326 extends BaseScene {
         this.effect.setPosition(p.width / 2, p.height / 2);
         this.effect.setScale(1, 1);
 
-        //this.soundManager.playOnce("res/sound/effect/316.326_밧줄툭끊어지는소리.mp3");
+        soundManager.playOnce("res/sound/effect/316.326_밧줄툭끊어지는소리.mp3");
     }
 
     draw(): void {

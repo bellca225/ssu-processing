@@ -1,5 +1,6 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_319 extends BaseScene {
     getPreviousScene(): number { return 318; }
@@ -17,7 +18,7 @@ export class Scene_319 extends BaseScene {
         goldRope.setScale(0.35, 0.35);
         this.drawManager.addDrawable(goldRope);
 
-        //this.soundManager.playOnce("res/sound/effect/314.319_밧줄잡는소리.mp3");
+        soundManager.playOnce("res/sound/effect/314.319_밧줄잡는소리.mp3");
     }
 
     draw(): void {

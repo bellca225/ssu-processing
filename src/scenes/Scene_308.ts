@@ -2,6 +2,7 @@ import { BaseScene } from "../interfaces/BaseScene";
 import { Drawable } from "../interfaces/Drawable";
 import { GhostLegGameManager } from "../interfaces/GhostLegGameManager";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_308 extends BaseScene {
     private gameManager!: GhostLegGameManager;
@@ -53,10 +54,9 @@ export class Scene_308 extends BaseScene {
     }
 
     mousePressed(): void {
+        // 장면이 바로 바뀌므로, 다음 장면의 소리가 끊기지 않게 이 장면의 대사를 먼저 처리한다.
+        this.uiManager.dialogUi.next();
         this.gameManager.update();
-        //this.soundManager.playOnce("res/sound/effect/303.308_미니게임클릭소리.mp3");
-        if (this.uiManager.dialogUi.next()) {
-            return;
-        }
+        soundManager.playOnce("res/sound/effect/303.308_미니게임클릭소리.mp3");
     }
 }

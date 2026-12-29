@@ -1,5 +1,6 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_206 extends BaseScene {
     public getPreviousScene(): number { return 205; }
@@ -22,7 +23,7 @@ export class Scene_206 extends BaseScene {
         riceCake.setScale(1.5, 1.5);
         this.drawManager.addDrawable(riceCake);
 
-        //soundManager.playOnce("res/sound/effect/206_먹는소리.mp3");
+        soundManager.playOnce("res/sound/effect/206_먹는소리.mp3");
     }
 
     public draw(): void {

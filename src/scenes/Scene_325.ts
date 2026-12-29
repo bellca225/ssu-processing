@@ -1,5 +1,6 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_325 extends BaseScene {
     getPreviousScene(): number { return 324; }
@@ -26,7 +27,7 @@ export class Scene_325 extends BaseScene {
         tiger.setScale(0.4, 0.4);
         this.drawManager.addDrawable(tiger);
 
-        //this.soundManager.playOnce("res/sound/effect/315.325_밧줄투욱끊어지는소리.mp3");
+        soundManager.playOnce("res/sound/effect/315.325_밧줄투욱끊어지는소리.mp3");
     }
 
     draw(): void {

@@ -5,6 +5,7 @@ import { loadBackground, objectFactory } from "../interfaces/Objects";
 import { ScaleAnimation } from "../interfaces/ScaleAnimation";
 import { ShapeObject } from "../interfaces/ShapeObject";
 import { TimeTracker } from "../interfaces/TimeTracker";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_323 extends BaseScene {
     thunder1!: ShapeObject;
@@ -43,7 +44,7 @@ export class Scene_323 extends BaseScene {
         anim.repeatCount = -1;
         this.startAnimation(anim);
 
-        //soundManager.playOnce("res/sound/effect/323_천둥소리.mp3");
+        soundManager.playOnce("res/sound/effect/323_천둥소리.mp3");
     }
 
     draw(): void {

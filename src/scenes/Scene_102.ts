@@ -3,6 +3,7 @@ import { BaseScene } from "../interfaces/BaseScene";
 import { MoveAnimation } from "../interfaces/MoveAnimation";
 import { loadBackground, objectFactory } from "../interfaces/Objects";
 import { ShapeObject } from "../interfaces/ShapeObject";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_102 extends BaseScene {
   private cloud1!: ShapeObject;
@@ -67,7 +68,7 @@ export class Scene_102 extends BaseScene {
     shoes.setScale(0.3, 0.3);
     this.drawManager.addDrawable(shoes);
 
-    // this.soundManager.playOnce("res/sound/effect/102_웃음소리.mp3");
+    soundManager.playOnce("res/sound/effect/102_웃음소리.mp3");
   }
 
   draw(): void {

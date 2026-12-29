@@ -5,6 +5,7 @@ import { HPBar } from '../objects/HPBar';
 import { ShapeObject } from '../interfaces/ShapeObject';
 import { Button2 } from '../objects/Button2';
 import { PVector } from '../interfaces/PVector';
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_104 extends BaseScene {
     hpBar: HPBar = new HPBar(20, 20);
@@ -59,7 +60,7 @@ export class Scene_104 extends BaseScene {
 
 
         // TODO: 뭔가 다른식으로 재생해야 할듯??
-        //this.soundManager.playOnce("res/sound/effect/104_미니게임효과음.mp3");
+        soundManager.playOnce("res/sound/effect/104_미니게임효과음.mp3");
     }
 
     draw(): void {

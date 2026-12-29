@@ -1,6 +1,7 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { EffectType } from "../interfaces/EffectType";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_212 extends BaseScene {
     private sleepEffectRemainSeconds: number = 0;
@@ -37,7 +38,7 @@ export class Scene_212 extends BaseScene {
         girl.setScale(0.7, 0.7);
         this.drawManager.addDrawable(girl);
 
-        //this.soundManager.playOnce("res/sound/effect/207.210.212_잠자는소리.mp3");
+        soundManager.playOnce("res/sound/effect/207.210.212_잠자는소리.mp3");
     }
 
     public draw(): void {

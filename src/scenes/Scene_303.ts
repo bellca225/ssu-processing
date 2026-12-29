@@ -7,6 +7,7 @@ import { SpriteAnimation } from "../interfaces/SpriteAnimation";
 import { Button } from "../objects/Button";
 import { PVector } from "../interfaces/PVector";
 import { fontManager } from "../interfaces/FontManager";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_303 extends BaseScene {
     private GOAL_IN_HEIGHT = -192;
@@ -215,7 +216,7 @@ export class Scene_303 extends BaseScene {
     keyPressed() {
         const spacebar = 32;
         if (this.isGameStart && !this.isGameOver() && p.keyCode === spacebar) {
-            //soundManager.playOnce("res/sound/effect/303.308_미니게임클릭소리.mp3");
+            soundManager.playOnce("res/sound/effect/303.308_미니게임클릭소리.mp3");
             this.setGoUp();
         }
     }

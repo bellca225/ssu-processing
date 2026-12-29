@@ -2,6 +2,7 @@ import { BaseScene } from "../interfaces/BaseScene";
 import { EffectType } from "../interfaces/EffectType";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
 import { Candle } from "../objects/Candle";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_210 extends BaseScene {
     private sleepEffectRemainSeconds: number = 0;
@@ -29,7 +30,7 @@ export class Scene_210 extends BaseScene {
         let candle = new Candle(p.width / 2 + 5, 142);
         this.drawManager.addDrawable(candle);
 
-        //this.soundManager.playOnce("res/sound/effect/207.210.212_잠자는소리.mp3");
+        soundManager.playOnce("res/sound/effect/207.210.212_잠자는소리.mp3");
     }
 
     public draw(): void {

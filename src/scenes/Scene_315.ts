@@ -2,6 +2,7 @@ import { BaseScene } from "../interfaces/BaseScene";
 import { EaseType } from "../interfaces/EaseType";
 import { MoveAnimation } from "../interfaces/MoveAnimation";
 import { loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_315 extends BaseScene {
     getPreviousScene(): number { return 314; }
@@ -35,7 +36,7 @@ export class Scene_315 extends BaseScene {
         anim.repeatCount = -1;
         this.startAnimation(anim);
 
-        //this.soundManager.playOnce("res/sound/effect/315.325_밧줄투욱끊어지는소리.mp3");
+        soundManager.playOnce("res/sound/effect/315.325_밧줄투욱끊어지는소리.mp3");
     }
 
     draw(): void {

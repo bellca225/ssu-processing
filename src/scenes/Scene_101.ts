@@ -3,6 +3,7 @@ import { BaseScene } from "../interfaces/BaseScene";
 import { loadBackground, objectFactory } from "../interfaces/Objects";
 import { ScaleAnimation } from "../interfaces/ScaleAnimation";
 import { ShapeObject } from "../interfaces/ShapeObject";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_101 extends BaseScene {
     private readonly handScale: number = 0.5;
@@ -45,8 +46,8 @@ export class Scene_101 extends BaseScene {
             this.handScaleDuration
         );
 
-        // soundManager.playOnce("res/sound/effect/101_노크소리.mp3");
-        // soundManager.playOnce("res/sound/effect/101_아침효과음.mp3");
+        soundManager.playOnce("res/sound/effect/101_노크소리.mp3");
+        soundManager.playOnce("res/sound/effect/101_아침효과음.mp3");
     }
 
     draw(): void {

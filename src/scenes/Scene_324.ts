@@ -2,6 +2,7 @@ import { BaseScene } from "../interfaces/BaseScene";
 import { EaseType } from "../interfaces/EaseType";
 import { MoveAnimation } from "../interfaces/MoveAnimation";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_324 extends BaseScene {
     getPreviousScene(): number { return 323; }
@@ -28,7 +29,7 @@ export class Scene_324 extends BaseScene {
         this.startAnimation(new MoveAnimation(oldRope, p.width / 2, -200 - 400, 8, EaseType.InOutSine));
         this.startAnimation(new MoveAnimation(tiger, p.width / 2, 420 - 400, 8, EaseType.InOutSine));
 
-        //this.soundManager.playOnce("res/sound/effect/324_호랑이가밧줄잡는소리.mp3");
+        soundManager.playOnce("res/sound/effect/324_호랑이가밧줄잡는소리.mp3");
     }
 
     draw(): void {

@@ -1,6 +1,7 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { MoveAnimation } from "../interfaces/MoveAnimation";
 import { loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_312 extends BaseScene {
     getPreviousScene(): number { return 311; }
@@ -28,7 +29,7 @@ export class Scene_312 extends BaseScene {
 
         // TODO: Add cloud and rope falling effect
 
-        //this.soundManager.playOnce("res/sound/effect/312_따라란효과음.mp3");
+        soundManager.playOnce("res/sound/effect/312_따라란효과음.mp3");
     }
 
     draw(): void {

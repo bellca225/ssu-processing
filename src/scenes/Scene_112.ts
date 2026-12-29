@@ -1,5 +1,6 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_112 extends BaseScene {
     public getPreviousScene(): number { return 111; }
@@ -17,7 +18,7 @@ export class Scene_112 extends BaseScene {
         cloth.setScale(-1, 1);
         this.drawManager.addDrawable(cloth);
 
-        //this.soundManager.playOnce("res/sound/effect/112_옷만지는소리.mp3");
+        soundManager.playOnce("res/sound/effect/112_옷만지는소리.mp3");
     }
 
     public draw(): void {

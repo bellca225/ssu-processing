@@ -4,6 +4,7 @@ import { ScaleAnimation } from "../interfaces/ScaleAnimation";
 import { ShapeObject } from "../interfaces/ShapeObject";
 import { SpriteAnimation } from "../interfaces/SpriteAnimation";
 import { TimeTracker } from "../interfaces/TimeTracker";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_216 extends BaseScene {
     private readonly tigerDefaultScale: number = 0.62;
@@ -62,7 +63,7 @@ export class Scene_216 extends BaseScene {
                 this.tiger_anim.setPosition(p.width / 2 + 180, 560);
                 this.tiger_anim.setScale(this.tigerDefaultScale * -1, this.tigerDefaultScale);
                 this.drawManager.addDrawable(this.tiger_anim);
-                //this.soundManager.playOnce("res/sound/effect/216_풍덩소리.mp3");
+                soundManager.playOnce("res/sound/effect/216_풍덩소리.mp3");
                 this.step = 3;
             }
         }

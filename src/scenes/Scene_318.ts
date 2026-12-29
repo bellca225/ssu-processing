@@ -1,6 +1,7 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { loadBackground } from "../interfaces/Objects";
 import { Button2 } from "../objects/Button2";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_318 extends BaseScene {
     private retryButton!: Button2;
@@ -20,7 +21,7 @@ export class Scene_318 extends BaseScene {
         this.retryButton.setScale(1, 1);
         this.drawManager.addDrawable(this.retryButton);
 
-        //this.soundManager.playOnce("res/sound/effect/318_바람소리.mp3");
+        soundManager.playOnce("res/sound/effect/318_바람소리.mp3");
     }
 
     draw(): void {

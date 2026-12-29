@@ -1,5 +1,6 @@
 import { BaseScene } from "../interfaces/BaseScene";
 import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_201 extends BaseScene {
     private elapsed: number = 0;
@@ -23,7 +24,7 @@ export class Scene_201 extends BaseScene {
         tiger.setScale(0.52, 0.52);
         this.drawManager.addDrawable(tiger);
 
-        //this.soundManager.playOnce("res/sound/effect/201_발자국소리.mp3");
+        soundManager.playOnce("res/sound/effect/201_발자국소리.mp3");
     }
 
     public draw(): void {
@@ -37,7 +38,7 @@ export class Scene_201 extends BaseScene {
         this.elapsed += deltaTime;
         if (this.elapsed > 5 && !this.knockSoundPlayed) {
             this.knockSoundPlayed = true;
-            //this.soundManager.playOnce("res/sound/effect/201_노크소리.mp3");
+            soundManager.playOnce("res/sound/effect/201_노크소리.mp3");
         }
         if (this.elapsed > 7 && !this.dialogShowed) {
             this.dialogShowed = true;

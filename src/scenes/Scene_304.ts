@@ -6,6 +6,7 @@ import { ScaleAnimation } from "../interfaces/ScaleAnimation";
 import { ShapeObject } from "../interfaces/ShapeObject";
 import { SpriteAnimation } from "../interfaces/SpriteAnimation";
 import { TimeTracker } from "../interfaces/TimeTracker";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_304 extends BaseScene {
     getPreviousScene(): number { return 303; }
@@ -45,7 +46,7 @@ export class Scene_304 extends BaseScene {
 
         this.outMoveAnimation = new MoveAnimation(this.tiger, 720, 560, this.outDuration, EaseType.InOutCirc);
         this.outScaleUpAnimation = new ScaleAnimation(this.tiger, 0.8, 0.8, this.outDuration);
-        //this.soundManager.playOnce("res/sound/effect/301.302.304_뛰는발걸음소리.mp3");
+        soundManager.playOnce("res/sound/effect/301.302.304_뛰는발걸음소리.mp3");
 
         this.textBubble = objectFactory.create("res/images/ui/red question.png");
         this.textBubble.setPosition(0, 0);

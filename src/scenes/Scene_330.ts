@@ -3,6 +3,7 @@ import { CharacterPoseType, CharacterType, loadBackground, objectFactory } from 
 import { sceneManager } from "../interfaces/SceneManager";
 import { Cloud_Normal } from "../objects/Clouds";
 import { Scene_Ending } from "./Scene_Ending";
+import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_330 extends BaseScene {
     getPreviousScene(): number { return 329; }
@@ -40,7 +41,7 @@ export class Scene_330 extends BaseScene {
         boy.setScale(0.6, 0.6);
         this.drawManager.addDrawable(boy);
 
-        //this.soundManager.playOnce("res/sound/effect/330_빛내려오는효과음.mp3");
+        soundManager.playOnce("res/sound/effect/330_빛내려오는효과음.mp3");
     }
 
     draw(): void {
