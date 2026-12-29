@@ -3,6 +3,7 @@ import { BaseScene } from "../interfaces/BaseScene";
 import { CharacterType, loadBackground, objectFactory } from "../interfaces/Objects";
 import { sceneManager } from "../interfaces/SceneManager";
 import { Button2 } from "../objects/Button2";
+import { Scene_Ending } from "./Scene_Ending";
 
 export class Scene_217 extends BaseScene {
     private retryButton!: Button2;
@@ -62,7 +63,7 @@ export class Scene_217 extends BaseScene {
             sceneManager.loadScene(allScenes[204](), true);
         }
         if (this.creditButton.isClicked()) {
-            //sceneManager.loadScene(new Scene_Ending());
+            sceneManager.loadScene(new Scene_Ending());
         }
     }
 }

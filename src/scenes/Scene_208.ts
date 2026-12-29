@@ -53,8 +53,6 @@ export class Scene_208 extends BaseScene {
             this.clickCount++;
 
             let mom = objectFactory.createCombination(CharacterType.mom, CharacterPoseType.left_half);
-            p.translate(p.width / 2, p.height / 2);
-            p.rotateZ(p.PI / 3.0);
             mom.setPosition(p.width / 2 + 212, 290);
             mom.setScale(0.5, 0.5);
             this.drawManager.addDrawable(mom);
