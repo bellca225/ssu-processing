@@ -160,11 +160,6 @@ export class Scene_109 extends BaseScene {
     }
 
     draw() {
-        if (p.keyIsPressed && p.keyCode === 38) {
-            this.loadNextScene();
-            return;
-        }
-
         p.push();
         p.background(255);
 
@@ -207,6 +202,10 @@ export class Scene_109 extends BaseScene {
         this.uiManager.drawing();
 
         p.pop();
+
+        if (p.keyIsPressed && p.keyCode === 38) {
+            this.loadNextScene();
+        }
     }
 
     mousePressed() {

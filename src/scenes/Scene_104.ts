@@ -39,7 +39,9 @@ export class Scene_104 extends BaseScene {
         this.절구2.setPosition(p.width / 2, 700);
         this.절구2.setScale(0.4, 0.4);
 
-        this.hammerImage = p.loadImage("res/images/character/hamor_hand.png");
+        this.hammerImage = p.loadImage("res/images/character/hamor_hand.png", (image) => {
+            this.hammerImage = image;
+        });
         //translate(width / 2, height / 2); // 원하는 위치로 이동 (예: 화면 중심)
         //translate(imgWidth / 2, imgHeight / 2); // 우하단 기준으로 이동
         this.drawManager.addDrawable(this.hpBar);

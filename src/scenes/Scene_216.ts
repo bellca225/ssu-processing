@@ -36,6 +36,9 @@ export class Scene_216 extends BaseScene {
         this.tiger.setScale(this.tigerDefaultScale * -1, this.tigerDefaultScale);
         this.drawManager.addDrawable(this.tiger);
 
+        // 바뀌는 순간 호랑이가 사라져 보이지 않도록 미리 불러 둔다.
+        this.tiger_anim = objectFactory.createAnimation(CharacterType.tiger, "well", 3)!;
+
         let upScale = this.tigerDefaultScale + 0.009;
         this.tigerScaleUpAnimation = new ScaleAnimation(this.tiger, upScale * -1, upScale, this.tigerScaleDuration);
         this.tigerScaleDownAnimation = new ScaleAnimation(this.tiger, this.tigerDefaultScale * -1, this.tigerDefaultScale, this.tigerScaleDuration);
@@ -55,7 +58,6 @@ export class Scene_216 extends BaseScene {
             this.elapsed += deltaTime;
             if (this.elapsed > 2 && this.step == 2) {
                 this.drawManager.removeDrawable(this.tiger);
-                this.tiger_anim = objectFactory.createAnimation(CharacterType.tiger, "well", 3)!;
                 let animDuration = 1;
                 let spriteAnimCycle = 1;
 
