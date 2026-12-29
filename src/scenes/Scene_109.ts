@@ -8,7 +8,7 @@ let REDBEAN_ITEM_COUNT: number;
 let REDBEAN_RICECAKE_COUNT: number;
 let TIGER_MOUSE_X: number;
 let TIGER_MOUSE_Y: number;
-let TIGER_MOUSE_SIZE: number;
+let TIGER_MOUSE_HIT_RADIUS: number;
 
 export class Scene_109 extends BaseScene {
     private tiger!: ShapeObject;
@@ -43,7 +43,7 @@ export class Scene_109 extends BaseScene {
         REDBEAN_RICECAKE_COUNT = 5;
         TIGER_MOUSE_X = p.width / 2 - 30;
         TIGER_MOUSE_Y = 240;
-        TIGER_MOUSE_SIZE = 80;
+        TIGER_MOUSE_HIT_RADIUS = 55;
 
         this.BASTKET_X = 30;
         this.BASTKET_Y = p.height - 340;
@@ -147,7 +147,7 @@ export class Scene_109 extends BaseScene {
         return (position.x - itemWidth / 2 + 6 < this.BASTKET_X ||
             position.x + itemWidth / 2 + 6 > this.BASTKET_X + this.BASTKET_WIDTH ||
             position.y - itemHeight / 2 + 6 < this.BASTKET_Y ||
-            position.y + itemHeight / 2 + 6 > this.BASTKET_HEIGTH);
+            position.y + itemHeight / 2 + 6 > this.BASTKET_Y + this.BASTKET_HEIGTH);
     }
 
     private isGameComplete(): boolean {
@@ -189,16 +189,14 @@ export class Scene_109 extends BaseScene {
             if (item.isAtTarget() && item.getItemObjectType() === "ricecake_02_01") {
                 this.items = this.items.filter(i => i !== item);
                 this.redbeanRicecakeCount.shift();
+                this.selected = null;
 
                 const isComplete = this.isGameComplete();
                 if (isComplete) {
                     this.loadNextScene();
                 }
-            } else if ((item.isAtBasket() || item.isCanvasOut()) && item.getItemObjectType() === "ricecake_02_01") {
-                const position = this.randomPosition(this.items, item);
-                item.initItem(position);
-                this.selected = null;
-            } else if (item.isAtTarget() || item.isAtBasket() || item.isCanvasOut()) {
+            } else if (item.isAtTarget() || (!item.isDragging && (item.isAtBasket() || item.isCanvasOut()))) {
+                // 팥떡이 아니거나 빗나가면 바구니로 돌아간다. 손에 들고 있는 동안은 빗나간 것으로 보지 않는다.
                 const position = this.randomPosition(this.items, item);
                 item.initItem(position);
                 this.selected = null;
@@ -246,12 +244,8 @@ export class Scene_109 extends BaseScene {
 
 class Item {
     private itemObject?: ShapeObject | null;
-    private dragStartX!: number;
-    private dragStartY!: number;
-    private dragEndX!: number;
-    private dragEndY!: number;
-    private dragStartTime!: number;
-    private dragEndTime!: number;
+    // 끄는 동안 최근 0.1초의 마우스 위치. 놓기 직전의 속도를 계산할 때 쓴다.
+    private dragPath: { x: number; y: number; time: number }[] = [];
     private xSpeed!: number;
     private ySpeed!: number;
     private gravity: number = 0.5;
@@ -267,6 +261,8 @@ class Item {
 
     initItem(position: PVector) {
         let item = this.itemObject!;
+        this.isDragging = false;
+        this.isMoving = false;
 
         switch (this.itemObjectType) {
             case "ricecake_02_01":
@@ -330,10 +326,8 @@ class Item {
     }
 
     isAtTarget(): boolean {
-        return this.itemObject!.x - this.itemObject!.w / 2 > TIGER_MOUSE_X - TIGER_MOUSE_SIZE / 2 &&
-            this.itemObject!.x + this.itemObject!.w / 2 < TIGER_MOUSE_X + TIGER_MOUSE_SIZE / 2 &&
-            this.itemObject!.y - this.itemObject!.h / 2 > TIGER_MOUSE_Y - TIGER_MOUSE_SIZE / 2 &&
-            this.itemObject!.y + this.itemObject!.h / 2 < TIGER_MOUSE_Y + TIGER_MOUSE_SIZE / 2;
+        // 떡 전체가 아니라 떡의 가운데가 표적에 닿으면 먹은 것으로 본다.
+        return p.dist(this.itemObject!.x, this.itemObject!.y, TIGER_MOUSE_X, TIGER_MOUSE_Y) < TIGER_MOUSE_HIT_RADIUS;
     }
 
     isAtBasket(): boolean {
@@ -351,20 +345,24 @@ class Item {
     draw() {
         if (this.isDragging) {
             this.setPosition(new PVector(p.mouseX, p.mouseY));
+            this.recordDrag();
         } else if (this.isMoving) {
-            const simulatedX = this.itemObject!.x + this.xSpeed;
-            const simulatedY = this.itemObject!.y + this.ySpeed;
-            this.setPosition(new PVector(simulatedX, simulatedY));
+            // 빠르게 던져도 표적을 지나치지 않도록 이동 거리를 잘게 나눠 확인한다.
+            const steps = Math.max(1, Math.ceil(Math.hypot(this.xSpeed, this.ySpeed) / 10));
+            this.isMoving = !this.isAtTarget();
+            for (let i = 0; i < steps && this.isMoving; i++) {
+                this.setPosition(new PVector(this.itemObject!.x + this.xSpeed / steps, this.itemObject!.y + this.ySpeed / steps));
+                if (this.isAtTarget() || this.isAtBasket() || this.isCanvasOut()) {
+                    this.isMoving = false;
+                }
+            }
 
+            const simulatedY = this.itemObject!.y;
             const isEgg = this.itemObjectType === "egg";
             const sizeFactor = p.map(simulatedY, TIGER_MOUSE_Y, p.height, isEgg ? 0.2 : 0.5, isEgg ? 0.7 : 1.2);
             this.setScale(sizeFactor, sizeFactor);
 
             this.ySpeed += this.gravity;
-
-            if (this.isAtTarget() || this.isAtBasket() || this.isCanvasOut()) {
-                this.isMoving = false;
-            }
         }
         this.itemObject!.draw();
     }
@@ -374,10 +372,17 @@ class Item {
     }
 
     onClick() {
-        this.dragStartX = p.mouseX;
-        this.dragStartY = p.mouseY;
-        this.dragStartTime = p.millis();
+        this.dragPath = [];
+        this.recordDrag();
         this.isDragging = true;
+    }
+
+    private recordDrag() {
+        const now = p.millis();
+        this.dragPath.push({ x: p.mouseX, y: p.mouseY, time: now });
+        while (this.dragPath.length > 2 && now - this.dragPath[0].time > 100) {
+            this.dragPath.shift();
+        }
     }
 
     mousePressed(): boolean {
@@ -386,14 +391,15 @@ class Item {
 
     mouseReleased() {
         if (this.isDragging) {
-            this.dragEndX = p.mouseX;
-            this.dragEndY = p.mouseY;
-            this.dragEndTime = p.millis();
+            this.recordDrag();
+            const start = this.dragPath[0];
+            const dragTime = Math.max(p.millis() - start.time, 1) * 0.05;
 
-            this.xSpeed = (this.dragEndX - this.dragStartX) / ((this.dragEndTime - this.dragStartTime) * 0.05);
-            this.ySpeed = (this.dragEndY - this.dragStartY) / ((this.dragEndTime - this.dragStartTime) * 0.05);
+            this.xSpeed = (p.mouseX - start.x) / dragTime;
+            this.ySpeed = (p.mouseY - start.y) / dragTime;
 
-            this.setPosition(new PVector(this.dragStartX, this.dragStartY));
+            // 놓은 자리에서 바로 날아간다.
+            this.setPosition(new PVector(p.mouseX, p.mouseY));
 
             this.isDragging = false;
             this.isMoving = true;

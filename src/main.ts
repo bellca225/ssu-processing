@@ -30,9 +30,9 @@ export const main = (p: p5) => {
         scene?.mousePressed();
     };
     p.mouseReleased = function mouseReleased() {
-        const scene = sceneManager.getCurrentScene();
-        if (sceneManager?.getNextScene()) {
-            scene?.mouseReleased();
+        // 원작처럼 장면이 바뀌는 중이 아닐 때만 전달한다.
+        if (sceneManager.getNextScene() === null) {
+            sceneManager.getCurrentScene()?.mouseReleased();
         }
     };
     p.keyPressed = function keyPressed() {
