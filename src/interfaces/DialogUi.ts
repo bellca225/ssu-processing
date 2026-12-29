@@ -1,5 +1,6 @@
 import p5 from "p5";
 import { DialogContent } from "./DialogContent";
+import { soundManager } from "./SoundManager";
 
 const TELLER_TEXT_SIZE = 28;
 const MSG_TEXT_SIZE = 18;
@@ -137,13 +138,13 @@ export class DialogUi {
             return true;
         }
 
-        stopPlayingVoice();
+        soundManager.stopVoice();
 
         if (this.queue.length > 0) {
             this.resetTextAnimation();
             this.current = this.queue.shift()!;
             if (this.current.voicePath) {
-                //lastPlayedSoundFile = soundManager.playOnce(this.current.voicePath);
+                soundManager.playVoice(this.current.voicePath);
             }
             return true;
         }
@@ -164,14 +165,4 @@ export class DialogUi {
     public getCurrentId(): string {
         return this.current.id;
     }
-}
-
-//let lastPlayedSoundFile: SoundFile | null = null;
-
-export function stopPlayingVoice(): void {
-    //if (lastPlayedSoundFile === null) return;
-
-    //lastPlayedSoundFile.stop();
-    //lastPlayedSoundFile.removeFromCache();
-    //lastPlayedSoundFile = null;
 }
