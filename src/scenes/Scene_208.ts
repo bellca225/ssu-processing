@@ -18,16 +18,16 @@ export class Scene_208 extends BaseScene {
         loadBackground("23", this.drawManager);
 
         let tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.lay_02);
-        tiger.setPosition(p.width / 2 + 212, 460);
-        tiger.setScale(-0.71, 0.71);
+        tiger.setPosition(853, 457);
+        tiger.setScale(-0.5, 0.5);
         this.drawManager.addDrawable(tiger);
 
         let candle = new Candle(p.width / 2 + 5, 142);
         this.drawManager.addDrawable(candle);
 
         let knife = objectFactory.create("res/images/object/knife.png");
-        knife.setPosition(800, 350);
-        knife.setScale(-0.85, 0.85);
+        knife.setPosition(816, 380);
+        knife.setScale(-0.6, 0.6);
         this.drawManager.addDrawable(knife);
     }
 
@@ -49,12 +49,12 @@ export class Scene_208 extends BaseScene {
 
     public mousePressed(): void {
         if (this.clickCount == 0) {
-            this.effectManager.addParticles(p.width / 2 + 20, p.height / 2, EffectType.BLOOD);
+            this.effectManager.addParticles(816, 400, EffectType.BLOOD);
             this.clickCount++;
 
             let mom = objectFactory.createCombination(CharacterType.mom, CharacterPoseType.left_half);
-            mom.setPosition(p.width / 2 + 212, 290);
-            mom.setScale(0.5, 0.5);
+            mom.setPosition(853, 274);
+            mom.setScale(0.6, 0.6);
             this.drawManager.addDrawable(mom);
 
             let boy = objectFactory.createCombination(CharacterType.boy, CharacterPoseType.climb);

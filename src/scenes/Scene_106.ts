@@ -19,8 +19,8 @@ export class Scene_106 extends BaseScene {
         loadBackground("7", this.drawManager);
 
         const mom = objectFactory.createCombination(CharacterType.mom, CharacterPoseType.back_ricecake);
-        mom.setPosition(850, 430);
-        mom.setScale(0.5, 0.5);
+        mom.setPosition(850, 373);
+        mom.setScale(0.6, 0.6);
         this.drawManager.addDrawable(mom);
 
         soundManager.playOnce("res/sound/effect/106_부엉이아니고올빼미소리.mp3");

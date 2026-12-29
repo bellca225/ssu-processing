@@ -59,12 +59,12 @@ export class Scene_313 extends BaseScene {
 
         let boy = objectFactory.createCombination(CharacterType.boy, CharacterPoseType.back);
         boy.setPosition(570, 600);
-        boy.setScale(0.8, 0.8);
+        boy.setScale(0.7, 0.7);
         this.drawManager.addDrawable(boy);
 
         let girl = objectFactory.createCombination(CharacterType.girl, CharacterPoseType.back);
         girl.setPosition(760, 600);
-        girl.setScale(0.8, 0.8);
+        girl.setScale(0.7, 0.7);
         this.drawManager.addDrawable(girl);
 
         this.gameManager = new GhostLegGameManager(2, [319, 314], [this.newRope, this.oldRope]);

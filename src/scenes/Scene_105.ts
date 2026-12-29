@@ -17,21 +17,23 @@ export class Scene_105 extends BaseScene {
         loadBackground("6", this.drawManager);
 
         const boy = objectFactory.createCombination(CharacterType.boy, CharacterPoseType.smile);
-        boy.setPosition(450, 500);
+        boy.setPosition(450, 493);
+        boy.setScale(0.7, 0.7);
         this.drawManager.addDrawable(boy);
 
         const girl = objectFactory.createCombination(CharacterType.girl, CharacterPoseType.smile);
-        girl.setPosition(800, 600);
+        girl.setPosition(800, 518);
+        girl.setScale(0.7, 0.7);
         this.drawManager.addDrawable(girl);
 
         const riceCake1 = objectFactory.create("res/images/object/ricecake_01_02.png");
         riceCake1.setPosition(p.width / 2 + 170, p.height - 200);
-        riceCake1.setScale(1.1, 1.1);
+        riceCake1.setScale(0.9, 0.9);
         this.drawManager.addDrawable(riceCake1);
 
         const riceCake2 = objectFactory.create("res/images/object/ricecake_02_02.png");
         riceCake2.setPosition(p.width / 2 - 200, p.height - 230);
-        riceCake2.setScale(1.2, 1.2);
+        riceCake2.setScale(0.9, 0.9);
         this.drawManager.addDrawable(riceCake2);
     }
 

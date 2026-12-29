@@ -14,8 +14,8 @@ export class Scene_219 extends BaseScene {
 
         let tiger = objectFactory.createAnimation(CharacterType.tiger, "ricecake01eat", 3)!;
         tiger.playNTimes(4, 1);
-        tiger.setPosition(p.width / 2, p.height - 60);
-        tiger.setScale(2, 2);
+        tiger.setPosition(p.width / 2 - 18, p.height - 142);
+        tiger.setScale(1.6, 1.6);
         this.drawManager.addDrawable(tiger);
 
         let riceCake = objectFactory.create("res/images/object/ricecake_01_02.png")!;

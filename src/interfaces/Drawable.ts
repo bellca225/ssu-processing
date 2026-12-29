@@ -13,6 +13,8 @@ export class Drawable {
     public endPos!: PVector;
     public center!: PVector;
     public scale!: PVector;
+    // 마우스를 올렸을 때 커지는 비율
+    public hoverScale = 1.2;
     protected isMouseOverFlag!: boolean;
 
     public constructor(x = 0, y = 0, w = 0, h = 0, zIndex = 1) {
@@ -94,12 +96,12 @@ export class Drawable {
     public update() {
         if (this.isMouseOver()) {
             if (!this.isMouseOverFlag) {
-                this.setScale(this.getScaleX() * 1.2, this.getScaleY() * 1.2);
+                this.setScale(this.getScaleX() * this.hoverScale, this.getScaleY() * this.hoverScale);
                 this.isMouseOverFlag = true;
             }
         } else {
             if (this.isMouseOverFlag) {
-                this.setScale(this.getScaleX() / 1.2, this.getScaleY() / 1.2);
+                this.setScale(this.getScaleX() / this.hoverScale, this.getScaleY() / this.hoverScale);
                 this.isMouseOverFlag = false;
             }
         }

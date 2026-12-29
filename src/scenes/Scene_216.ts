@@ -7,7 +7,7 @@ import { TimeTracker } from "../interfaces/TimeTracker";
 import { soundManager } from "../interfaces/SoundManager";
 
 export class Scene_216 extends BaseScene {
-    private readonly tigerDefaultScale: number = 0.62;
+    private readonly tigerDefaultScale: number = 0.42;
     private readonly tigerScaleDuration: number = 1.0;
 
     private tiger_anim!: SpriteAnimation;
@@ -32,7 +32,7 @@ export class Scene_216 extends BaseScene {
         loadBackground("30", this.drawManager);
 
         this.tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.well_anim_1);
-        this.tiger.setPosition(p.width / 2 - 130, 345);
+        this.tiger.setPosition(550, 330);
         this.tiger.setScale(this.tigerDefaultScale * -1, this.tigerDefaultScale);
         this.drawManager.addDrawable(this.tiger);
 
@@ -60,7 +60,7 @@ export class Scene_216 extends BaseScene {
                 let spriteAnimCycle = 1;
 
                 this.tiger_anim.playNTimes(spriteAnimCycle, Math.floor(animDuration / spriteAnimCycle));
-                this.tiger_anim.setPosition(p.width / 2 + 180, 560);
+                this.tiger_anim.setPosition(550, 330);
                 this.tiger_anim.setScale(this.tigerDefaultScale * -1, this.tigerDefaultScale);
                 this.drawManager.addDrawable(this.tiger_anim);
                 soundManager.playOnce("res/sound/effect/216_풍덩소리.mp3");

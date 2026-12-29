@@ -14,8 +14,8 @@ export class Scene_209 extends BaseScene {
         loadBackground("24", this.drawManager);
 
         let boy = objectFactory.createCombination(CharacterType.boy, CharacterPoseType.front);
-        boy.setPosition(800, 750);
-        boy.setScale(1.2, 1.2);
+        boy.setPosition(800, 640);
+        boy.setScale(0.9, 0.9);
         this.drawManager.addDrawable(boy);
 
         let speechBubble = objectFactory.create("res/images/ui/speech-bubble.png");
@@ -24,13 +24,13 @@ export class Scene_209 extends BaseScene {
         this.drawManager.addDrawable(speechBubble);
 
         let tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.lay_02);
-        tiger.setPosition(350, 200);
-        tiger.setScale(-0.6, 0.6);
+        tiger.setPosition(350, 210);
+        tiger.setScale(-0.5, 0.5);
         this.drawManager.addDrawable(tiger);
 
         let stones = objectFactory.create("res/images/object/stones.png");
-        stones.setPosition(350, 140);
-        stones.setScale(0.16, 0.16);
+        stones.setPosition(350, 160);
+        stones.setScale(0.133, 0.133);
         this.drawManager.addDrawable(stones);
 
         soundManager.playOnce("res/sound/effect/209_아이디어효과음.mp3");

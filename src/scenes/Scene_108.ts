@@ -17,15 +17,15 @@ export class Scene_108 extends BaseScene {
         loadBackground("9-1", this.drawManager);
 
         const tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.threat);
-        tiger.setPosition(250, 500);
-        tiger.setScale(0.5, 0.5);
+        tiger.setPosition(330, 610);
+        tiger.setScale(0.7, 0.7);
         this.drawManager.addDrawable(tiger);
 
         loadBackground("9-2", this.drawManager);
 
         const mom = objectFactory.createCombination(CharacterType.mom, CharacterPoseType.back_ricecake);
-        mom.setPosition(950, 650);
-        mom.setScale(0.7, 0.7);
+        mom.setPosition(960, 520);
+        mom.setScale(0.6, 0.6);
         this.drawManager.addDrawable(mom);
     }
 

@@ -20,12 +20,13 @@ export class Scene_107 extends BaseScene {
 
         this.tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.black);
         this.tiger.setPosition(450, 300);
-        this.tiger.setScale(0.25, 0.25);
+        this.tiger.setScale(0.35, 0.35);
+        this.tiger.hoverScale = 1.05;
         this.drawManager.addDrawable(this.tiger);
 
         const mom = objectFactory.createCombination(CharacterType.mom, CharacterPoseType.back_ricecake);
-        mom.setPosition(850, 430);
-        mom.setScale(0.5, 0.5);
+        mom.setPosition(850, 373);
+        mom.setScale(0.6, 0.6);
         this.drawManager.addDrawable(mom);
     }
 

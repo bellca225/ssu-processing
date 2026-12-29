@@ -15,7 +15,7 @@ export class Scene_319 extends BaseScene {
 
         let goldRope = objectFactory.create("res/images/character/gold rope handing.png");
         goldRope.setPosition(p.width / 2, 0);
-        goldRope.setScale(0.35, 0.35);
+        goldRope.setScale(0.3, 0.3);
         this.drawManager.addDrawable(goldRope);
 
         soundManager.playOnce("res/sound/effect/314.319_밧줄잡는소리.mp3");

@@ -21,14 +21,14 @@ export class Scene_217 extends BaseScene {
 
         let girl = objectFactory.createAnimation(CharacterType.girl, "smile", 2)!;
         girl.playInfinite(1);
-        girl.setPosition(p.width / 2 + 80, 500);
-        girl.setScale(0.6, 0.6);
+        girl.setPosition(p.width / 2 + 80, 535);
+        girl.setScale(0.62, 0.62);
         this.drawManager.addDrawable(girl);
 
         let boy = objectFactory.createAnimation(CharacterType.boy, "smile", 2)!;
         boy.playInfinite(1);
         boy.setPosition(p.width / 2 + 450, 500);
-        boy.setScale(0.5, 0.5);
+        boy.setScale(0.65, 0.65);
         this.drawManager.addDrawable(boy);
 
         let mom = objectFactory.createAnimation(CharacterType.mom, "smile", 2)!;

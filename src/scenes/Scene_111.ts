@@ -14,8 +14,8 @@ export class Scene_111 extends BaseScene {
         loadBackground("12-1", this.drawManager);
 
         let tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.hungry);
-        tiger.setPosition(p.width / 2, 430);
-        tiger.setScale(0.45, 0.45);
+        tiger.setPosition(p.width / 2, 600);
+        tiger.setScale(0.7, 0.7);
         this.drawManager.addDrawable(tiger);
 
         loadBackground("12-2", this.drawManager);

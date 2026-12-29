@@ -18,13 +18,13 @@ export class Scene_210 extends BaseScene {
         loadBackground("25", this.drawManager);
 
         let tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.lay_02);
-        tiger.setPosition(p.width / 2 + 208, 460);
-        tiger.setScale(-0.7, 0.7);
+        tiger.setPosition(853, 457);
+        tiger.setScale(-0.5, 0.5);
         this.drawManager.addDrawable(tiger);
 
         let stones = objectFactory.create("res/images/object/stones.png");
-        stones.setPosition(p.width / 2 + 212, 360);
-        stones.setScale(0.3, 0.3);
+        stones.setPosition(856, 386);
+        stones.setScale(0.214, 0.214);
         this.drawManager.addDrawable(stones);
 
         let candle = new Candle(p.width / 2 + 5, 142);

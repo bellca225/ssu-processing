@@ -14,12 +14,12 @@ export class Scene_309 extends BaseScene {
 
         let axe = objectFactory.create("res/images/object/ex.png");
         axe.setPosition(800, 150);
-        axe.setScale(0.3, 0.3);
+        axe.setScale(0.4, 0.4);
         this.drawManager.addDrawable(axe);
 
         let tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.climb);
         tiger.setPosition(650, 330);
-        tiger.setScale(0.35, 0.36);
+        tiger.setScale(0.35, 0.35);
         this.drawManager.addDrawable(tiger);
     }
 

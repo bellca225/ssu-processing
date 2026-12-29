@@ -13,7 +13,7 @@ export class Scene_329 extends BaseScene {
 
         let goldRope = objectFactory.create("res/images/character/gold rope handing.png");
         goldRope.setPosition(p.width / 2, 250);
-        goldRope.setScale(0.25, 0.25);
+        goldRope.setScale(0.3, 0.3);
         this.drawManager.addDrawable(goldRope);
     }
 

@@ -14,17 +14,17 @@ export class Scene_312 extends BaseScene {
 
         loadBackground("49", this.drawManager);
 
-        let ropeScale = { x: 0.1, y: 0.1 };
+        let ropeScale = { x: 0.15, y: 0.15 };
         let newRope = objectFactory.create("res/images/object/rope_strong.png");
-        newRope.setPosition(350, 0);
+        newRope.setPosition(350, -186);
         newRope.setScale(ropeScale.x, ropeScale.y);
-        this.startAnimation(new MoveAnimation(newRope, 350, 200, 2));
+        this.startAnimation(new MoveAnimation(newRope, 350, 14, 2));
         this.drawManager.addDrawable(newRope);
 
         let oldRope = objectFactory.create("res/images/object/rope_weak.png");
-        oldRope.setPosition(p.width - 350, -100);
+        oldRope.setPosition(p.width - 350, -286);
         oldRope.setScale(ropeScale.x, ropeScale.y);
-        this.startAnimation(new MoveAnimation(oldRope, p.width - 350, 170, 2));
+        this.startAnimation(new MoveAnimation(oldRope, p.width - 350, -16, 2));
         this.drawManager.addDrawable(oldRope);
 
         // TODO: Add cloud and rope falling effect

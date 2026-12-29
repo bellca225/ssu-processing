@@ -26,17 +26,17 @@ export class Scene_204 extends BaseScene {
 
         this.팥떡 = objectFactory.create("res/images/object/ricecake_02_02.png");
         this.팥떡.setPosition(350, 250);
-        this.팥떡.setScale(1.4, 1.4);
+        this.팥떡.setScale(1.5, 1.5);
         this.drawManager.addDrawable(this.팥떡);
 
         this.쑥떡 = objectFactory.create("res/images/object/ricecake_01_02.png");
         this.쑥떡.setPosition(950, 250);
-        this.쑥떡.setScale(1.4, 1.4);
+        this.쑥떡.setScale(1.5, 1.5);
         this.drawManager.addDrawable(this.쑥떡);
 
         let boy = objectFactory.createCombination(CharacterType.boy, CharacterPoseType.point);
-        boy.setPosition(p.width / 2 - 170, 710);
-        boy.setScale(0.8, 0.8);
+        boy.setPosition(p.width / 2 - 170, 667);
+        boy.setScale(0.7, 0.7);
         this.drawManager.addDrawable(boy);
 
         this.gameManager = new GhostLegGameManager(2, [205, 218], [this.팥떡, this.쑥떡]);

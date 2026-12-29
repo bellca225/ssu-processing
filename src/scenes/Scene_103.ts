@@ -7,18 +7,18 @@ function Scene_103_Setup(drawManager: any) {
     loadBackground("4", drawManager);
 
     let boy = objectFactory.createCombination(CharacterType.boy, CharacterPoseType.smile);
-    boy.setPosition(400, 450);
-    boy.setScale(0.6, 0.6);
+    boy.setPosition(390, 493);
+    boy.setScale(0.7, 0.7);
     drawManager.addDrawable(boy);
 
     let girl = objectFactory.createCombination(CharacterType.girl, CharacterPoseType.smile);
-    girl.setPosition(200, 480);
-    girl.setScale(0.65, 0.65);
+    girl.setPosition(170, 518);
+    girl.setScale(0.7, 0.7);
     drawManager.addDrawable(girl);
     
     let mom = objectFactory.createCombination(CharacterType.mom, CharacterPoseType.smile);
-    mom.setPosition(600, 400);
-    mom.setScale(1.2, 1.2);
+    mom.setPosition(630, 451);
+    mom.setScale(1.4, 1.4);
     drawManager.addDrawable(mom);
 }
 

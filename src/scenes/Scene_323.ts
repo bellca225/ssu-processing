@@ -21,7 +21,7 @@ export class Scene_323 extends BaseScene {
         this.uiManager.dialogUi.next();
         loadBackground("60", this.drawManager);
 
-        let ropeScale = { x: 0.3, y: 0.3 };
+        let ropeScale = { x: 0.2, y: 0.2 };
         let oldRope = objectFactory.create("res/images/object/rope_weak.png");
         oldRope.setPosition(p.width / 2, -400);
         oldRope.setScale(ropeScale.x, ropeScale.y);

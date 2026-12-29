@@ -34,7 +34,7 @@ export class Scene_306 extends BaseScene {
 
         let tiger = objectFactory.createCombination(CharacterType.tiger_mom, CharacterPoseType.back);
         tiger.setPosition(800, 600);
-        tiger.setScale(0.7, 0.7);
+        tiger.setScale(0.6, 0.6);
         this.drawManager.addDrawable(tiger);
 
         this.curXPos = this.originXPos;

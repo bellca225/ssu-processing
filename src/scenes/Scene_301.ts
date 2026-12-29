@@ -31,12 +31,12 @@ export class Scene_301 extends BaseScene {
         this.boy = objectFactory.createAnimation(CharacterType.boy, "run", 3)!;
         this.boy.playInfinite(1);
         this.boy.setPosition(700, 500);
-        this.boy.setScale(0.5, 0.5);
+        this.boy.setScale(0.72, 0.72);
 
         this.girl = objectFactory.createAnimation(CharacterType.girl, "run", 3)!;
         this.girl.playInfinite(1);
         this.girl.setPosition(800, 500);
-        this.girl.setScale(0.5, 0.5);
+        this.girl.setScale(0.68, 0.68);
     }
     public draw(): void {
         p.push();

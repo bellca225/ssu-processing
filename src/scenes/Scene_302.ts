@@ -40,13 +40,13 @@ export class Scene_302 extends BaseScene {
         this.drawManager.addDrawable(this.tree);
 
         let boy = objectFactory.createCombination(CharacterType.boy, CharacterPoseType.point);
-        boy.setPosition(300, 600);
-        boy.setScale(0.6, 0.6);
+        boy.setPosition(300, 642);
+        boy.setScale(0.7, 0.7);
         this.drawManager.addDrawable(boy);
 
         let girl = objectFactory.createCombination(CharacterType.girl, CharacterPoseType.back);
-        girl.setPosition(160, 620);
-        girl.setScale(0.6, 0.6);
+        girl.setPosition(150, 662);
+        girl.setScale(0.7, 0.7);
         this.drawManager.addDrawable(girl);
 
         let upScale = this.treeDefaultScale + 0.0015;

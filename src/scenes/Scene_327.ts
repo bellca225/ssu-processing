@@ -15,12 +15,12 @@ export class Scene_327 extends BaseScene {
 
         let goldRope = objectFactory.create("res/images/character/gold_rope_hanging_night.png");
         goldRope.setPosition(100, 100);
-        goldRope.setScale(0.1, 0.1);
+        goldRope.setScale(0.12, 0.12);
         this.drawManager.addDrawable(goldRope);
 
         let tiger = objectFactory.createCombination(CharacterType.tiger, CharacterPoseType.fall);
         tiger.setPosition(500, 200);
-        tiger.setScale(0.2, 0.2);
+        tiger.setScale(0.3, 0.3);
         this.drawManager.addDrawable(tiger);
 
         this.startAnimation(new MoveAnimation(tiger, 500, 600, 10, EaseType.OutCubic));
