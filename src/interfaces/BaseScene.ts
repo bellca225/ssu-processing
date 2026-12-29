@@ -3,10 +3,14 @@ import { AnimationManager } from "./AnimationManager";
 import { BaseAnimation } from "./BaseAnimation";
 import { DrawManager } from "./DrawManager";
 import { EffectManager } from "./EffectManager";
+import { startSceneImages } from "./ImageMemory";
 import { sceneManager } from "./SceneManager";
 import { UiManager } from "./UiManager";
 
 export abstract class BaseScene {
+    // 아래 UiManager도 그림을 불러오므로 가장 먼저 와야 한다.
+    public readonly images = startSceneImages();
+
     public abstract setup(): void;
     public abstract getNextScene(): number;
     public abstract getPreviousScene(): number;

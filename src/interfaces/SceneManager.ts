@@ -1,5 +1,6 @@
 import { BaseScene } from "./BaseScene";
 import { bgmManager } from "./BGMManager";
+import { releaseSceneImages } from "./ImageMemory";
 import { soundManager } from "./SoundManager";
 import { Util } from "./Util";
 
@@ -39,11 +40,13 @@ export class SceneManager {
 
   loadScene(scene: BaseScene, doFade?: boolean): void {
     doFade;
+    const previousScene = this.currentScene;
     this.currentScene = scene;
     soundManager.stopSceneSounds();
     this.currentScene.setup();
     bgmManager.onSceneLoaded(this.currentScene);
     this.onSceneLoaded?.(this.currentScene);
+    if (previousScene) releaseSceneImages(previousScene.images);
     console.log("debug loadScene", { scene });
   }
 }
