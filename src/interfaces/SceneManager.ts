@@ -6,6 +6,8 @@ import { Util } from "./Util";
 export class SceneManager {
   private currentScene: BaseScene | null;
   private nextScene: BaseScene | null;
+  // 장면이 바뀐 뒤 불린다. 화면 밖 버튼을 갱신할 때 쓴다.
+  public onSceneLoaded: ((scene: BaseScene) => void) | null = null;
 
   constructor() {
     this.currentScene = null;
@@ -41,6 +43,7 @@ export class SceneManager {
     soundManager.stopSceneSounds();
     this.currentScene.setup();
     bgmManager.onSceneLoaded(this.currentScene);
+    this.onSceneLoaded?.(this.currentScene);
     console.log("debug loadScene", { scene });
   }
 }

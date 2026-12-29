@@ -1,21 +1,51 @@
+body {
+  margin: 0;
+}
+
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
   color: #2c3e50;
-  margin-top: 60px;
 }
 
-.sound-toggle {
-  position: fixed;
-  top: 12px;
-  right: 16px;
+/* 창이 작아도 스크롤 없이 게임 전체가 보이도록 비율을 유지하며 줄인다. */
+#app canvas {
+  display: block;
+  margin: 0 auto;
+  width: min(1280px, 100vw, (100vh - 60px) * 16 / 9) !important;
+  height: auto !important;
+  touch-action: none;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+}
+
+.toolbar button {
   padding: 8px 14px;
   border: 1px solid #7c633e;
   border-radius: 8px;
   background: #fff;
   color: #5a4526;
   font-size: 16px;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+.toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .toolbar button {
+    padding: 8px;
+    font-size: 14px;
+  }
 }

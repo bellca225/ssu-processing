@@ -1,11 +1,11 @@
 import p5 from "p5";
 import { main } from "./main";
 import { soundManager } from "./interfaces/SoundManager";
-import { createSoundToggle } from "./interfaces/SoundToggle";
+import { createToolbar } from "./interfaces/Toolbar";
 import "./style.css";
 
 soundManager.setup();
-createSoundToggle();
+createToolbar();
 
 new p5((p5Instance) => {
     const p = p5Instance as unknown as p5;
