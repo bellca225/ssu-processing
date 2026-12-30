@@ -2,8 +2,9 @@ import p5 from "p5";
 import { DialogContent } from "./DialogContent";
 import { soundManager } from "./SoundManager";
 
-const TELLER_TEXT_SIZE = 28;
-const MSG_TEXT_SIZE = 18;
+const TELLER_TEXT_SIZE = 30;
+const MSG_TEXT_SIZE = 24;
+const MSG_LINE_HEIGHT = 36;
 
 export class DialogUi {
     public visible: boolean;
@@ -71,6 +72,13 @@ export class DialogUi {
         p.pop();
     }
 
+    private getMessage(): string {
+        return this.current.text
+            .split("\\n")
+            .map((line) => line.trim())
+            .join("\n");
+    }
+
     private drawText(): void {
         if (this.current.teller) {
             p.push();
@@ -82,7 +90,7 @@ export class DialogUi {
         }
 
         p.fill(0, 0, 0);
-        const msg = this.current.text.replace("\\n", "\n");
+        const msg = this.getMessage();
         if (this.frameElapsed >= this.frameCounterTime && this.charIndex < msg.length) {
             this.charIndex++;
         } else if (this.charIndex >= msg.length) {
@@ -91,7 +99,8 @@ export class DialogUi {
 
         const showingText = msg.substring(0, this.charIndex);
         p.textSize(MSG_TEXT_SIZE);
-        p.text(showingText, this.x + 130, this.y + 75, this.imageWidth - 250, this.imageHeight - 80);
+        p.textLeading(MSG_LINE_HEIGHT);
+        p.text(showingText, this.x + 130, this.y + 82, this.imageWidth - 250, MSG_LINE_HEIGHT * 4);
         this.frameElapsed += deltaTime
     }
 
@@ -128,7 +137,7 @@ export class DialogUi {
     }
 
     public next(): boolean {
-        const msg = this.current.text.replace("\\n", "\n");
+        const msg = this.getMessage();
         if (this.charIndex < msg.length) {
             this.charIndex = msg.length;
             return true;

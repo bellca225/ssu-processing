@@ -47,7 +47,7 @@ export class SceneManager {
     p.push();
     p.fill(0);
     const sceneNumber = Util.GetSceneNumber(scene);
-    if (sceneNumber !== -1) {
+    if (sceneNumber > 0) {
       p.text(sceneNumber.toString(), p.width - 50, 20, 25);
     }
     p.pop();
